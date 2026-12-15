@@ -160,6 +160,25 @@ window.PROJEKTI = [
     links: [{ label: "Otvori mapu", url: "https://claude.ai/artifact/LfAWLUQ8uXwFmmx45aoV1A", kind: "open" }]
   },
   {
+    slug: "sta-radimo",
+    title: "Šta radimo?",
+    cat: "Igre i zabava",
+    status: "Radi",
+    size: "normal",
+    icon: "wheel",
+    thumb: "images/plocice/sta-radimo.jpg",
+    cover: "images/sta-radimo/pocetna.jpg",
+    gallery: ["images/sta-radimo/ideje.jpg","images/sta-radimo/kuhinje.jpg","images/sta-radimo/tocak.jpg"],
+    short: "Katalog ideja za druženje u Beogradu: filtriraš po društvu i budžetu, a kad niko ne može da odluči, zavrtiš točak.",
+    story: [
+      "Svako društvo zna za ono „šta radimo za vikend?“ posle kog niko ništa ne predloži. Zato sam uz pomoć AI-ja napravio katalog sa preko 90 ideja: od kuglanja, escape rooma i izleta do večeri kod nekoga kući, restorana i radionica.",
+      "Kažeš koliko vas je, koje je doba godine, gde biste i koliko biste da potrošite, a stranica pokaže samo ono što odgovara. Većina ideja ima i konkretne predloge sa slikama: filmove, igre, mesta u gradu ili restorane po kuhinjama, sa adresom i linkom ka Google mapi.",
+      "Obavezno probaj:\n- točak koji bira umesto vas, i na početku i u karticama sa više opcija\n- uži izbor: srcem označiš ideje, pa kopiraš poruku u grupu i glasate\n- turnir parova, koji pamti ko je koga pobedio",
+      "Radi na telefonu i na računaru, bez instaliranja i bez naloga. Cene su okvirne, pa pre polaska proveri kod samog mesta."
+    ],
+    links: [{ label: "Otvori katalog ideja", url: "https://claude.ai/artifact/JGXVw16WceLnHpN5pt5FfK", kind: "open" }]
+  },
+  {
     slug: "clone-any-website",
     title: "Clone Any Website",
     cat: "Korisni alati",

@@ -313,6 +313,8 @@ img { display: block; max-width: 100%; }
 #p-story p:has(+ ul) { margin-bottom: 6px; }
 #p-story ul { margin: 0 0 12px; padding-left: 22px; font-size: 16px; line-height: 1.65; color: #2C2C33; }
 #p-story ul:last-child { margin-bottom: 0; }
+/* Istaknuta napomena, npr. da se plan šalje Marku */
+#p-story .ask { margin: 4px 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--tint); color: var(--ink); font-weight: 500; }
 .p-gallery { display: flex; gap: 8px; overflow-x: auto; padding: 3px; scrollbar-width: thin; }
 .p-gallery:empty { display: none; }
 .p-gallery button {

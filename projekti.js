@@ -86,6 +86,86 @@ window.PROJEKTI = [
     links: []
   },
   {
+    slug: "plan-stana",
+    title: "Plan stana u 3D",
+    cat: "Kuća i prostor",
+    status: "Radi",
+    size: "normal",
+    icon: "building",
+    thumb: "images/plocice/plan-stana.jpg",
+    cover: "images/stan/plan-u-3d.jpg",
+    gallery: ["images/stan/odozgo.jpg","images/stan/setnja.jpg","images/stan/biblioteka.jpg","images/stan/stilovi.jpg","images/stan/pogledi.jpg","images/stan/render.jpg"],
+    short: "Pošalješ mi plan ili skicu stana, a dobiješ link na 3D model kroz koji možeš da se šetaš i u kome sam pomeraš nameštaj.",
+    story: [
+      "Od običnog plana stana, kakav stoji u oglasu, nastaje uređen 3D model po merama. Gledaš ga odozgo kao kuću za lutke ili prošetaš kroz njega kao da si unutra, iz sobe u sobu.",
+      "! Hoćeš model svog stana? Pošalji mi plan ili skicu, najbolje sa merama. Ja to ubacim u svoj Claude sistem, on napravi model, a ti od mene dobiješ link. Na ovoj stranici ne možeš sam da ubaciš plan, sve ide preko mene.",
+      "Obavezno probaj:\n- stil: isti stan u osam stilova, od skandinavskog do rustičnog\n- pomeranje nameštaja: vučeš, okrećeš i menjaš mere, a crveno znači da komad ne staje\n- biblioteku: 33 komada, od ormana i stolova do biljaka i lampi\n- šetnju: strelicama na računaru, a prstom na telefonu",
+      "Kad ti se neki ugao dopadne, zapamtiš ga i pošalješ mi zahtev, a ja ti vratim realističnu sliku tog pogleda. Tvoj raspored ostaje sačuvan u tvom pregledaču.",
+      "Link vodi na primer, stan na Voždovcu. Otvara se u pregledaču, bez instaliranja i bez naloga. Model služi za isprobavanje rasporeda i ideja, a pre kupovine nameštaja izmeri stan i uživo."
+    ],
+    links: [{ label: "Prošetaj kroz stan", url: "https://claude.ai/artifact/Cnd6v9aRoPyU5Vcz13UFiC", kind: "open" }]
+  },
+  {
+    slug: "plan-kuce",
+    title: "Plan kuće u 3D",
+    cat: "Kuća i prostor",
+    status: "Radi",
+    size: "normal",
+    icon: "house",
+    thumb: "images/plocice/plan-kuce.jpg",
+    cover: "images/kuca/plan-u-3d.jpg",
+    gallery: ["images/kuca/prizemlje.jpg","images/kuca/setnja.jpg","images/kuca/konstrukcija.jpg","images/kuca/gradnja.jpg","images/kuca/crtezi.jpg"],
+    short: "Od plana male kuće do 3D modela: spolja, iznutra, kostur, instalacije i gradnja korak po korak.",
+    story: [
+      "Jasmin je mala kuća sa galerijom, čiji sam plan kupio dok razmišljam o vikendici. Plan ima samo osnove i dve slike, a ja sam hteo da vidim kako se takva kuća zaista gradi. Zato je AI od njega napravio ceo 3D model, u dve varijante: drvenoj i zidanoj.",
+      "Obavezno probaj:\n- prizemlje i galeriju, sa skinutim krovom\n- konstrukciju: šta drži kuću u drvenoj, a šta u zidanoj varijanti\n- gradnju: 16 faza, od temelja do useljenja, sa ljudima i mašinama\n- instalacije: gde idu voda, kanalizacija i struja\n- šetnju kroz sobe",
+      "Iz istog modela izlaze i crteži sa merama, preseci i spisak materijala, pa izvođaču mogu da pošaljem jasan zahtev za ponudu.",
+      "Isto može i za kuću koja već postoji. Tako sam po planovima i fotografijama dobio model naše vikendice.",
+      "! Imaš plan ili skicu kuće? Pošalji mi, pa ja to ubacim u svoj Claude sistem i vratim ti link na model. Na ovoj stranici ne možeš sam da ubaciš plan, sve ide preko mene.",
+      "Ovo je idejni model, za razmišljanje i prve ponude. Za dozvolu i gradnju i dalje treba projektant."
+    ],
+    links: [{ label: "Otvori model kuće", url: "https://claude.ai/artifact/9MtqgEmtyXHrktdej2MWqA", kind: "open" }]
+  },
+  {
+    slug: "sta-radimo",
+    title: "Šta radimo?",
+    cat: "Igre i zabava",
+    status: "Radi",
+    size: "normal",
+    icon: "wheel",
+    thumb: "images/plocice/sta-radimo.jpg",
+    cover: "images/sta-radimo/pocetna.jpg",
+    gallery: ["images/sta-radimo/ideje.jpg","images/sta-radimo/kuhinje.jpg","images/sta-radimo/tocak.jpg"],
+    short: "Katalog ideja za druženje u Beogradu: filtriraš po društvu i budžetu, a kad niko ne može da odluči, zavrtiš točak.",
+    story: [
+      "Svako društvo zna za ono „šta radimo za vikend?“ posle kog niko ništa ne predloži. Zato sam uz pomoć AI-ja napravio katalog sa preko 90 ideja: od kuglanja, escape rooma i izleta do večeri kod nekoga kući, restorana i radionica.",
+      "Kažeš koliko vas je, koje je doba godine, gde biste i koliko biste da potrošite, a stranica pokaže samo ono što odgovara. Većina ideja ima i konkretne predloge sa slikama: filmove, igre, mesta u gradu ili restorane po kuhinjama, sa adresom i linkom ka Google mapi.",
+      "Obavezno probaj:\n- točak koji bira umesto vas, i na početku i u karticama sa više opcija\n- uži izbor: srcem označiš ideje, pa kopiraš poruku u grupu i glasate\n- turnir parova, koji pamti ko je koga pobedio",
+      "Radi na telefonu i na računaru, bez instaliranja i bez naloga. Cene su okvirne, pa pre polaska proveri kod samog mesta."
+    ],
+    links: [{ label: "Otvori katalog ideja", url: "https://claude.ai/artifact/JGXVw16WceLnHpN5pt5FfK", kind: "open" }]
+  },
+  {
+    // Namerno 8. po redu: na računaru (4 kolone) pada tačno ispod Travel Advisora
+    slug: "hoteli-na-mapi",
+    title: "Koji hotel da odaberem?",
+    cat: "AI asistenti",
+    status: "Radi",
+    size: "normal",
+    icon: "bed",
+    thumb: "images/plocice/hoteli-na-mapi.jpg",
+    cover: "images/hoteli/mapa.jpg",
+    gallery: ["images/hoteli/hotel.jpg","images/hoteli/sami.jpg","images/hoteli/vreme.jpg"],
+    short: "Kad već znaš gde i kada putuješ: svi hoteli na jednoj mapi, sa cenama za tvoje datume i upozorenjima iz recenzija.",
+    story: [
+      "Kad su destinacija i datumi već odlučeni, ostaje najteži deo: koji hotel. Kažem AI-ju koju agenciju gledam ili mu pošaljem linkove sa Bookinga, a on skupi sve hotele i složi ih na interaktivnu mapu.",
+      "Za svaki hotel dobijem cenu za svaki termin polaska, broj noćenja i vrstu usluge (samo noćenje, doručak, polupansion, pun pansion), ocenu sa Bookinga po kategorijama i šta piše u stvarnim recenzijama gostiju: šta hvale, na šta se žale i šta je dobro da znam pre rezervacije. Tu su i linkovi ka hotelu kod agencije i na Bookingu.",
+      "Može i poređenje sa varijantom „sami organizujemo“: AI nađe direktan let, cenu predatog prtljaga i prevoz od aerodroma, pa se pored cene aranžmana vidi i koliko bi koštali let i hotel kupljeni odvojeno. Hoteli iz agencije i oni koje bukiramo sami su na mapi u različitim bojama.",
+      "Hotele koji nam ne odgovaraju sakrijem jednim klikom, a ostale filtriram po zvezdicama i usluzi i ređam po ceni ili oceni. Tu je i vremenska prognoza sa temperaturom mora za te dane. Na kraju dobijem link koji mogu da pošaljem onome s kim putujem, bez instaliranja i bez naloga."
+    ],
+    links: [{ label: "Otvori mapu", url: "https://claude.ai/artifact/LfAWLUQ8uXwFmmx45aoV1A", kind: "open" }]
+  },
+  {
     slug: "marketing-os",
     title: "Marketing OS",
     cat: "Marketing",
@@ -138,45 +218,6 @@ window.PROJEKTI = [
       "Na sajtu je opisan sa animiranom mapom ciklusa."
     ],
     links: [{ label: "Pogledaj na mom sajtu", url: "https://markotanaskovic.net/seo-geo-optimisation/", kind: "view" }]
-  },
-  {
-    // Namerno 8. po redu: na računaru (4 kolone) pada tačno ispod Travel Advisora
-    slug: "hoteli-na-mapi",
-    title: "Koji hotel da odaberem?",
-    cat: "AI asistenti",
-    status: "Radi",
-    size: "normal",
-    icon: "bed",
-    thumb: "images/plocice/hoteli-na-mapi.jpg",
-    cover: "images/hoteli/mapa.jpg",
-    gallery: ["images/hoteli/hotel.jpg","images/hoteli/sami.jpg","images/hoteli/vreme.jpg"],
-    short: "Kad već znaš gde i kada putuješ: svi hoteli na jednoj mapi, sa cenama za tvoje datume i upozorenjima iz recenzija.",
-    story: [
-      "Kad su destinacija i datumi već odlučeni, ostaje najteži deo: koji hotel. Kažem AI-ju koju agenciju gledam ili mu pošaljem linkove sa Bookinga, a on skupi sve hotele i složi ih na interaktivnu mapu.",
-      "Za svaki hotel dobijem cenu za svaki termin polaska, broj noćenja i vrstu usluge (samo noćenje, doručak, polupansion, pun pansion), ocenu sa Bookinga po kategorijama i šta piše u stvarnim recenzijama gostiju: šta hvale, na šta se žale i šta je dobro da znam pre rezervacije. Tu su i linkovi ka hotelu kod agencije i na Bookingu.",
-      "Može i poređenje sa varijantom „sami organizujemo“: AI nađe direktan let, cenu predatog prtljaga i prevoz od aerodroma, pa se pored cene aranžmana vidi i koliko bi koštali let i hotel kupljeni odvojeno. Hoteli iz agencije i oni koje bukiramo sami su na mapi u različitim bojama.",
-      "Hotele koji nam ne odgovaraju sakrijem jednim klikom, a ostale filtriram po zvezdicama i usluzi i ređam po ceni ili oceni. Tu je i vremenska prognoza sa temperaturom mora za te dane. Na kraju dobijem link koji mogu da pošaljem onome s kim putujem, bez instaliranja i bez naloga."
-    ],
-    links: [{ label: "Otvori mapu", url: "https://claude.ai/artifact/LfAWLUQ8uXwFmmx45aoV1A", kind: "open" }]
-  },
-  {
-    slug: "sta-radimo",
-    title: "Šta radimo?",
-    cat: "Igre i zabava",
-    status: "Radi",
-    size: "normal",
-    icon: "wheel",
-    thumb: "images/plocice/sta-radimo.jpg",
-    cover: "images/sta-radimo/pocetna.jpg",
-    gallery: ["images/sta-radimo/ideje.jpg","images/sta-radimo/kuhinje.jpg","images/sta-radimo/tocak.jpg"],
-    short: "Katalog ideja za druženje u Beogradu: filtriraš po društvu i budžetu, a kad niko ne može da odluči, zavrtiš točak.",
-    story: [
-      "Svako društvo zna za ono „šta radimo za vikend?“ posle kog niko ništa ne predloži. Zato sam uz pomoć AI-ja napravio katalog sa preko 90 ideja: od kuglanja, escape rooma i izleta do večeri kod nekoga kući, restorana i radionica.",
-      "Kažeš koliko vas je, koje je doba godine, gde biste i koliko biste da potrošite, a stranica pokaže samo ono što odgovara. Većina ideja ima i konkretne predloge sa slikama: filmove, igre, mesta u gradu ili restorane po kuhinjama, sa adresom i linkom ka Google mapi.",
-      "Obavezno probaj:\n- točak koji bira umesto vas, i na početku i u karticama sa više opcija\n- uži izbor: srcem označiš ideje, pa kopiraš poruku u grupu i glasate\n- turnir parova, koji pamti ko je koga pobedio",
-      "Radi na telefonu i na računaru, bez instaliranja i bez naloga. Cene su okvirne, pa pre polaska proveri kod samog mesta."
-    ],
-    links: [{ label: "Otvori katalog ideja", url: "https://claude.ai/artifact/JGXVw16WceLnHpN5pt5FfK", kind: "open" }]
   },
   {
     slug: "clone-any-website",

@@ -163,8 +163,9 @@
     document.getElementById("p-cat").textContent = p.cat;
     document.getElementById("p-status").textContent = p.status;
     document.getElementById("p-title").textContent = p.title;
-    // Pasus sa redovima "- ..." postaje uvodna rečenica + lista.
+    // Pasus sa redovima "- ..." postaje uvodna rečenica + lista, a pasus koji počinje sa "! " istaknuta napomena.
     document.getElementById("p-story").innerHTML = p.story.map(function (t) {
+      if (t.indexOf("! ") === 0) return '<p class="ask">' + esc(t.slice(2)) + "</p>";
       var lines = t.split("\n"), head = [], items = [];
       lines.forEach(function (l) { if (l.indexOf("- ") === 0) items.push(l.slice(2)); else head.push(l); });
       var html = head.length ? "<p>" + esc(head.join(" ")) + "</p>" : "";

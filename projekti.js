@@ -127,6 +127,25 @@ window.PROJEKTI = [
     links: [{ label: "Otvori model kuće", url: "https://claude.ai/artifact/9MtqgEmtyXHrktdej2MWqA", kind: "open" }]
   },
   {
+    slug: "gde-je-dobro-ziveti",
+    title: "Gde je dobro živeti",
+    cat: "Kuća i prostor",
+    status: "Radi",
+    size: "normal",
+    icon: "compass",
+    thumb: "images/plocice/gde-ziveti.jpg",
+    cover: "images/gde-ziveti/ocene.jpg",
+    gallery: ["images/gde-ziveti/adresa.jpg"],
+    short: "Mapa koja ocenjuje delove Beograda po onome što je tebi važno i pokazuje koliko je od neke adrese peške do škole, prevoza ili parka.",
+    story: [
+      "Beograd je podeljen na oko 3.000 polja sa ocenom do 100. Zelena su bolja, crvena lošija, siva nemaju dovoljno podataka, a klikom na polje vidiš od čega se ocena sastoji.",
+      "Obavezno probaj:\n- Šta ti je važno: izaberi šta ti je ključno, a šta ne gledaš, i mapa se odmah prebojava\n- Proveri adresu: upiši ulicu i broj i vidi puteve do najbližeg stajališta, vrtića, škole, prodavnice, parka i ostalog, sa minutima hoda",
+      "Sve se računa u tvom pregledaču, pa se adresa koju upišeš nigde ne šalje. Prva provera adrese preuzme oko 3 MB.",
+      "Ocene su okvirne, a pojedina mesta mogu da nedostaju. Ako vidiš nešto što nije tačno, javi mi."
+    ],
+    links: [{ label: "Otvori mapu", url: "https://hejtazzman.github.io/gde-je-dobro-ziveti/", kind: "open" }]
+  },
+  {
     slug: "sta-radimo",
     title: "Šta radimo?",
     cat: "Igre i zabava",

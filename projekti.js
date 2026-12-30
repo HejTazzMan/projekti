@@ -465,9 +465,9 @@ window.PROJEKTI = [
     gallery: [],
     short: "Pokazuje kako ulaganje raste kroz godine. Koristan za svakog ko tek razmišlja o ulaganju.",
     story: [
-      "Ovaj kalkulator nisam pravio ja, već je jedan od gotovih primera u Google AI Studiju, ali mi se toliko svideo da sam hteo da ga stavim ovde.",
-      "Grafički pokazuje kako ulaganje raste kroz vreme, pa je zgodan za svakog ko se tek upoznaje sa ulaganjem."
+      "Prvo mi se svideo jedan gotov primer u Google AI Studiju, pa sam posle napravio svoju verziju. Radi odmah u pregledaču, bez naloga, u evrima ili dinarima.",
+      "Upišeš koliko ulažeš, koliko dugo i sa kojim prinosom, a grafikon ti pokaže koliko si uložio ti, a koliko je novac zaradio sam. Vidiš i koliko bi to vredelo danas kad se uračuna inflacija, i šta bude ako prinos ispadne lošiji ili bolji. Ako biraš između dve investicije, možeš i da ih uporediš."
     ],
-    links: [{ label: "Otvori kalkulator", url: null, kind: "open" }]
+    links: [{ label: "Otvori kalkulator", url: "kalkulator/", kind: "open" }]
   }
 ];

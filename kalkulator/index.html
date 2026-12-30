@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Investment kalkulator</title>
+<meta name="description" content="Pogledaj kako ulaganje raste kroz godine: koliko uložiš ti, a koliko zaradi novac.">
+<meta property="og:title" content="Investment kalkulator">
+<meta property="og:description" content="Pogledaj kako ulaganje raste kroz godine: koliko uložiš ti, a koliko zaradi novac.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171A'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23D9E5FA'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23D9E5FA'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23FADCCF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=17">
+<link rel="stylesheet" href="kalkulator.css?v=17">
+</head>
+<body>
+<div class="wrap">
+  <a class="nazad" href="../#investment-kalkulator">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    Svi projekti
+  </a>
+  <h1>Investment kalkulator</h1>
+  <p class="uvod">Pomeraj klizače ili upiši svoje brojeve, a rezultat se menja odmah.</p>
+
+  <div class="preklop rezim" id="rezim" role="group" aria-label="Šta računaš">
+    <button type="button" data-r="jedna" aria-pressed="true">Jedna investicija</button>
+    <button type="button" data-r="dve" aria-pressed="false">Uporedi dve</button>
+  </div>
+
+  <main class="kalk" id="kalk">
+    <form class="ulaz" id="ulaz" autocomplete="off">
+      <div class="preklop" id="valuta" role="group" aria-label="Valuta">
+        <button type="button" data-v="eur" aria-pressed="true">Evri</button>
+        <button type="button" data-v="rsd" aria-pressed="false">Dinari</button>
+      </div>
+      <div id="polja"></div>
+    </form>
+
+    <section class="glavno" aria-live="polite" aria-atomic="true">
+      <p id="za"></p>
+      <strong id="ukupno"></strong>
+      <p id="danas"></p>
+    </section>
+
+    <section class="slika" id="jedna" aria-label="Rast po godinama">
+      <div class="zbir">
+        <div><span><i class="k-u"></i>Uložiš ti</span><b id="ulozeno"></b></div>
+        <div><span><i class="k-z"></i>Zaradi novac</span><b id="zarada"></b></div>
+      </div>
+      <div class="graf">
+        <div class="osa" id="osa"></div>
+        <div class="polje-grafa" id="graf" tabindex="0" role="img"></div>
+        <div class="oblak" id="oblak" hidden></div>
+        <div class="godine" id="godine"></div>
+      </div>
+      <p class="uvid" id="uvid"></p>
+      <div class="raspon">
+        <div><span id="l-lose"></span><b id="lose"></b></div>
+        <div><span id="l-bolje"></span><b id="bolje"></b></div>
+      </div>
+      <details>
+        <summary>Pogledaj po godinama</summary>
+        <div class="tabela" tabindex="0" role="region" aria-label="Tabela po godinama">
+          <table>
+            <thead><tr><th scope="col">Godina</th><th scope="col">Uloženo</th><th scope="col">Zarada</th><th scope="col">Ukupno</th></tr></thead>
+            <tbody id="redovi"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="slika" id="dve" aria-label="Poređenje dve varijante" hidden>
+      <div class="uvid" id="razlog"></div>
+      <div class="tabela">
+        <table class="odnos">
+          <thead><tr><td></td><th scope="col"><i class="k-a"></i><span data-ime="A"></span></th><th scope="col"><i class="k-b"></i><span data-ime="B"></span></th></tr></thead>
+          <tbody id="odnos"></tbody>
+        </table>
+      </div>
+      <h2>Zarada kroz godine</h2>
+      <div class="legenda"><span><i class="k-a"></i><span data-ime="A"></span></span><span><i class="k-b"></i><span data-ime="B"></span></span></div>
+      <div class="graf">
+        <div class="osa" id="osa2"></div>
+        <div class="polje-grafa" id="graf2" tabindex="0" role="img"></div>
+        <div class="oblak" id="oblak2" hidden></div>
+        <div class="godine" id="godine2"></div>
+      </div>
+      <details>
+        <summary>Pogledaj po godinama</summary>
+        <div class="tabela" tabindex="0" role="region" aria-label="Zarada po godinama">
+          <table>
+            <thead><tr><th scope="col">Godina</th><th scope="col">Zarada <span data-ime="A"></span></th><th scope="col">Zarada <span data-ime="B"></span></th></tr></thead>
+            <tbody id="redovi2"></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="rizik">Veći očekivani prinos obično znači i veći rizik, a to kalkulator ne meri.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Računica: početni ulog je tu od prvog dana, mesečni ulog se dodaje na kraju svakog meseca, a zarada se svaki put vraća u ulaganje. Prinos i inflacija su tvoja pretpostavka i u stvarnosti se menjaju iz godine u godinu, pa ulaganje može i da izgubi vrednost. Porez, provizije i troškovi nisu uračunati. Ovo je alat za učenje, a ne finansijski savet.</p>
+  </footer>
+</div>
+<script src="kalkulator.js?v=17"></script>
+</body>
+</html>

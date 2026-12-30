@@ -351,12 +351,12 @@ window.PROJEKTI = [
     icon: "check",
     cover: null,
     gallery: [],
-    short: "Nalepiš oglas, a za minut dobiješ odgovor: da li da se prijaviš ili ne, i zašto.",
+    short: "Nalepiš oglas, a za par minuta dobiješ odgovor: da li da se prijaviš ili ne, i zašto.",
     story: [
       "Ovo sam koristio skoro svaki dan dok sam tražio posao. Nalepiš oglas sa LinkedIna ili bilo kog drugog sajta, a agent proveri firmu, način na koji je oglas napisan i koliko odgovara tvom CV-ju i onome što želiš u karijeri.",
-      "Na kraju dobiješ jasnu odluku, prijavi se ili preskoči, sa objašnjenjem zašto. Sve to za oko minut."
+      "Na kraju dobiješ jasnu odluku, prijavi se ili preskoči, sa objašnjenjem zašto. Sve to za par minuta."
     ],
-    links: [{ label: "Otvori gem", url: null, kind: "open" }]
+    links: []
   },
   {
     slug: "cv-tailor",
@@ -384,14 +384,11 @@ window.PROJEKTI = [
     gallery: [],
     short: "Kompletna provera bilo koje firme: osnovne informacije, finansije, kultura, crvene zastavice i konačna ocena.",
     story: [
-      "Jedan od gemova koje sam najviše koristio dok sam tražio posao. Pošto je napravljen kao Gemini gem, radi veoma brzo. Postoji i kao aplikacija u Google AI Studiju.",
+      "Jedan od agenata koje sam najviše koristio dok sam tražio posao.",
       "Ukucaš ime firme, a on istraži sve što je bitno: osnovne podatke, finansijsku stabilnost i javno objavljene finansije, kulturu u firmi, šta zaposleni i drugi pričaju o njoj i da li postoje crvene zastavice, kao što su istrage, problemi sa likvidnošću ili skandali. Svaku oblast oceni posebno, a na kraju ti da i ukupnu ocenu.",
       "Preporučujem svima kao jednostavan alat koji brzo analizira bilo koju firmu."
     ],
-    links: [
-      { label: "Otvori gem", url: null, kind: "open" },
-      { label: "Otvori aplikaciju", url: null, kind: "open" }
-    ]
+    links: []
   },
   {
     slug: "action-figure",
@@ -434,12 +431,12 @@ window.PROJEKTI = [
     icon: "bulb",
     cover: null,
     gallery: [],
-    short: "Imaš poslovnu ideju? Ovaj gem je proveri: tržište, konkurenciju, izvodljivost, prednosti i mane.",
+    short: "Imaš poslovnu ideju? Ovaj agent je proveri: tržište, konkurenciju, izvodljivost, prednosti i mane.",
     story: [
-      "Gem za svakog ko ima neku poslovnu ideju, bilo koje vrste. Provede te kroz ceo proces provere: samu ideju, poslovni plan, nišu i konkurenciju.",
+      "Agent za svakog ko ima neku poslovnu ideju, bilo koje vrste. Provede te kroz ceo proces provere: samu ideju, poslovni plan, nišu i konkurenciju.",
       "Na kraju dobiješ jasnu sliku koliko je ideja izvodljiva i koje su joj prednosti i mane, pre nego što uložiš vreme i novac."
     ],
-    links: [{ label: "Otvori gem", url: null, kind: "open" }]
+    links: []
   },
   {
     slug: "pdf-extractor",

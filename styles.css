@@ -315,6 +315,50 @@ img { display: block; max-width: 100%; }
 #p-story ul:last-child { margin-bottom: 0; }
 /* Istaknuta napomena, npr. da se plan šalje Marku */
 #p-story .ask { margin: 4px 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--tint); color: var(--ink); font-weight: 500; }
+/* Agent: polja za podatke i gotov tekst */
+.p-viewer[hidden], .agent[hidden] { display: none; }
+.agent { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.forma { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 22px; background: var(--tint); }
+.agent h3 { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; }
+.forma p { margin: -8px 0 0; font-size: 15px; color: #2C2C33; }
+.polje { display: flex; flex-direction: column; gap: 6px; }
+.polje label { font-size: 14px; font-weight: 600; }
+.polje label span { font-weight: 400; color: var(--muted); }
+.polje small { font-size: 13px; line-height: 1.45; color: #3D3D45; }
+.polje input, .polje textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(23,23,26,.22);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.45 var(--body);
+}
+.polje textarea { resize: vertical; }
+.polje ::placeholder { color: #6E6E78; opacity: 1; }
+.polje [aria-invalid="true"] { border-color: #B3261E; }
+.polje input:focus-visible, .polje textarea:focus-visible, .agent summary:focus-visible, .agent pre:focus-visible { outline: 3px solid #2049B5; outline-offset: 2px; }
+.agent summary { min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.agent pre {
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 4px 0 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff;
+  font: 13px/1.55 var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.btn.kopiraj { flex: none; width: 100%; min-height: 56px; font-size: 16px; }
+.btn.kopiraj.gotovo { background: var(--ink-c); }
+.kako:empty { display: none; }
+.agent .kako { scroll-margin-bottom: 20px; }
+.kako { flex: 1 1 100%; margin: 0; font-size: 14px; line-height: 1.45; color: #3D3D45; }
+.kako.greska { color: #B3261E; font-weight: 600; }
+.btn.ai { flex: 1 1 0; padding: 0 8px; gap: 6px; }
+.btn.ai[aria-disabled="true"] { background: var(--soft); color: var(--muted); }
 .p-gallery { display: flex; gap: 8px; overflow-x: auto; padding: 3px; scrollbar-width: thin; }
 .p-gallery:empty { display: none; }
 .p-gallery button {

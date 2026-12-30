@@ -43,8 +43,10 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
   // "Može odmah da se proba" = glavno (prvo) dugme projekta ima pravi link koji nije samo opis (view).
+  // Agent (agenti.js) takođe može odmah: posetilac popuni polja i nalepi tekst u svoj AI.
   function hasLink(p) { return !!(p.links[0] && p.links[0].url); }
-  function isLive(p) { return hasLink(p) && p.links[0].kind !== "view"; }
+  function agentOf(p) { return (window.AGENTI || {})[p.slug] || null; }
+  function isLive(p) { return !!agentOf(p) || (hasLink(p) && p.links[0].kind !== "view"); }
   function vars(p) {
     var c = cats[p.cat];
     return "--tint:" + c.tint + ";--ink-c:" + c.ink + ";--dot:" + DOT[p.status];
@@ -86,7 +88,7 @@
         : '<span class="row"><span class="ico">' + svg(ICON[p.icon], p.size === "small" ? 22 : 26) + "</span>" +
           '<span class="status">' + esc(p.status) + "</span></span>";
       // Projekti sa pravim linkom dobijaju jasnu oznaku na dnu pločice.
-      var live = hasLink(p) ? p.links[0] : null;
+      var live = hasLink(p) ? p.links[0] : (agentOf(p) ? { kind: "open" } : null);
       var tryIt = live
         ? '<span class="try' + (live.kind === "view" ? " view" : "") + '">' + svg(ARROW[live.kind] || ARROW.open, 16, 2.2) + (TRY[live.kind] || TRY.open) + "</span>"
         : "";
@@ -155,6 +157,117 @@
     media.addEventListener("pointercancel", function () { x0 = null; });
   })();
 
+  // Agent: polja -> 1. kopiraj instrukcije -> 2. otvori AI i nalepi. Ništa se ne šalje i ne čuva na disku.
+  var AI = [
+    { naziv: "Gemini", url: "https://gemini.google.com/app" },
+    { naziv: "ChatGPT", url: "https://chatgpt.com/" },
+    { naziv: "Claude", url: "https://claude.ai/new" }
+  ];
+  var MESECI = ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"];
+  var upisano = {}; // da se tekst ne izgubi kad se panel zatvori pa ponovo otvori
+  function danas() {
+    var d = new Date();
+    return d.getDate() + ". " + MESECI[d.getMonth()] + " " + d.getFullYear() + ".";
+  }
+  function kopiraj(tekst) {
+    // Prvo stari način: završi se odmah, pre nego što novi tab preuzme fokus.
+    var t = document.createElement("textarea"), prev = document.activeElement, ok = false;
+    t.value = tekst;
+    t.readOnly = true;
+    t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.getElementById("panel").appendChild(t);
+    t.focus({ preventScroll: true });
+    t.setSelectionRange(0, tekst.length);
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    t.remove();
+    if (prev && prev.focus) prev.focus({ preventScroll: true });
+    if (ok) return Promise.resolve(true);
+    if (!navigator.clipboard) return Promise.resolve(false);
+    return navigator.clipboard.writeText(tekst).then(function () { return true; }, function () { return false; });
+  }
+  function buildAgent(p) {
+    var a = agentOf(p), box = document.getElementById("p-agent"), foot = document.getElementById("p-actions");
+    box.hidden = !a;
+    box.innerHTML = "";
+    if (!a) return;
+    var v = upisano[p.slug] = upisano[p.slug] || {};
+
+    box.innerHTML = '<div class="forma"><h3>Isprobaj</h3><p>' + esc(a.uvod) + "</p>" + a.polja.map(function (f) {
+      var attr = ' id="f-' + f.id + '" data-f="' + f.id + '" placeholder="' + esc(f.primer || "") + '"' +
+        (f.obavezno ? ' aria-required="true"' : "") + (f.pomoc ? ' aria-describedby="h-' + f.id + '"' : "");
+      return '<div class="polje"><label for="f-' + f.id + '">' + esc(f.naziv) +
+        (f.obavezno ? "" : " <span>nije obavezno</span>") + "</label>" +
+        (f.tip === "tekst" ? '<textarea rows="4"' + attr + "></textarea>" : '<input type="text" autocomplete="off"' + attr + ">") +
+        (f.pomoc ? '<small id="h-' + f.id + '">' + esc(f.pomoc) + "</small>" : "") + "</div>";
+    }).join("") +
+      '<details><summary>Pogledaj instrukcije za AI</summary><pre tabindex="0"></pre></details></div>' +
+      '<button class="btn kopiraj" id="p-kopiraj" type="button"></button><p class="kako" role="status" id="p-kako"></p>';
+
+    foot.innerHTML = '<p class="kako">Otvori AI koji želiš i tamo nalepi instrukcije:</p>' +
+      AI.map(function (x) {
+        return '<a class="btn ai" href="' + x.url + '" target="_blank" rel="noopener">' + x.naziv + svg(ARROW.open, 16, 2) + "</a>";
+      }).join("");
+
+    var pre = box.querySelector("pre"), kako = document.getElementById("p-kako"), det = box.querySelector("details");
+    var dugme = document.getElementById("p-kopiraj"), spremno = false;
+    function tekst() {
+      var out = {};
+      a.polja.forEach(function (f) { out[f.id] = (v[f.id] || "").trim(); });
+      return window.sloziTekst(p.slug, out, danas());
+    }
+    function javi(t, greska) { kako.textContent = t; kako.classList.toggle("greska", !!greska); }
+    function pokaziPoruku() { kako.scrollIntoView({ block: "nearest" }); }
+    function fali() {
+      var f = a.polja.filter(function (x) { return x.obavezno && !(v[x.id] || "").trim(); })[0];
+      if (!f) return false;
+      var el = document.getElementById("f-" + f.id);
+      el.setAttribute("aria-invalid", "true");
+      el.focus();
+      javi("Prvo popuni polje \"" + f.naziv + "\".", true);
+      return true;
+    }
+    // Dugmad za AI su prigušena dok instrukcije nisu kopirane, i ponovo kad se nešto izmeni posle kopiranja.
+    function stanje(gotovo) {
+      spremno = gotovo;
+      dugme.classList.toggle("gotovo", gotovo);
+      dugme.innerHTML = gotovo ? svg("M5 12.5l4.5 4.5L19 7.5", 20, 2.4) + "Instrukcije su kopirane" : svg(ICON.copy, 20, 2) + "Kopiraj instrukcije za AI";
+      Array.prototype.forEach.call(foot.querySelectorAll(".ai"), function (l) { l.setAttribute("aria-disabled", gotovo ? "false" : "true"); });
+    }
+    stanje(false);
+
+    Array.prototype.forEach.call(box.querySelectorAll("[data-f]"), function (el) {
+      el.value = v[el.dataset.f] || "";
+      el.addEventListener("input", function () {
+        v[el.dataset.f] = el.value;
+        el.removeAttribute("aria-invalid");
+        pre.textContent = tekst();
+        if (spremno) { stanje(false); javi("Izmenio si podatke, pa kopiraj instrukcije ponovo."); }
+        else javi("");
+      });
+    });
+    pre.textContent = tekst();
+    dugme.addEventListener("click", function () {
+      if (fali()) return;
+      kopiraj(tekst()).then(function (ok) {
+        stanje(true);
+        if (ok) return javi("Sad dole izaberi AI, nalepi instrukcije (Ctrl+V, a na telefonu zadrži prst pa Nalepi) i pošalji."), pokaziPoruku();
+        dugme.innerHTML = "Kopiraj ručno";
+        det.open = true;
+        javi("Pregledač nije dozvolio kopiranje. Označi instrukcije u zelenom polju, kopiraj ih ručno, pa dole izaberi AI.", true);
+      });
+    });
+    Array.prototype.forEach.call(foot.querySelectorAll(".ai"), function (l) {
+      l.addEventListener("click", function (e) {
+        if (spremno) return;
+        e.preventDefault();
+        if (fali()) return;
+        javi("Prvo klikni na \"Kopiraj instrukcije za AI\".", true);
+        dugme.focus();
+        pokaziPoruku();
+      });
+    });
+  }
+
   // Panel
   function open(p) {
     lastFocus = document.activeElement;
@@ -173,6 +286,8 @@
       return html;
     }).join("");
     buildGallery(p);
+    // Kod agenta bez slika ikonica samo gura polja nadole.
+    document.querySelector(".p-viewer").hidden = !!agentOf(p) && !images(p).length;
 
     var acts = p.links.map(function (l, i) {
       if (!l.url) return '<span class="btn soon">' + esc(l.label) + " · uskoro</span>";
@@ -183,6 +298,7 @@
       ? "Radi samo na mom računaru. Pitaj me uživo, rado pokažem."
       : "Nije javno dostupno. Pitaj me uživo, rado pokažem.") + "</span>";
     document.getElementById("p-actions").innerHTML = acts;
+    buildAgent(p);
 
     overlay.hidden = false;
     document.body.classList.add("locked");
@@ -212,10 +328,11 @@
   document.addEventListener("keydown", function (e) {
     if (overlay.hidden) return;
     if (e.key === "Escape") clearHash();
+    if (e.target.closest("input, textarea") && e.key !== "Tab") return;
     if (e.key === "ArrowLeft") galleryGo(gal.cur - 1);
     if (e.key === "ArrowRight") galleryGo(gal.cur + 1);
     if (e.key === "Tab") {
-      var f = overlay.querySelectorAll("a[href], button");
+      var f = Array.prototype.filter.call(overlay.querySelectorAll("a[href], button, input, textarea, summary, pre"), function (x) { return x.offsetParent; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
